@@ -1,0 +1,113 @@
+<Page
+    x:Class="StarlightCode.Views.ThemesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls">
+    <Grid Background="{Binding Source={StaticResource Palette}, Path=BackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{Binding Source={StaticResource Palette}, Path=SurfaceBrush}"
+                BorderBrush="{Binding Source={StaticResource Palette}, Path=BorderBrush}"
+                BorderThickness="0,0,1,0" Padding="12">
+            <Grid RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="主题方案" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                    <TextBlock Text="选择主题即时生效，支持新增自定义配色并保存。" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                </StackPanel>
+                <ListView x:Name="ThemeList" Grid.Row="1" SelectionChanged="ThemeList_SelectionChanged"
+                          Background="Transparent">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding CardBackground}"
+                                    BorderBrush="{Binding CardBorder}"
+                                    BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,4">
+                                <StackPanel Spacing="7">
+                                    <Grid ColumnSpacing="8">
+                                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="{Binding CardText}" />
+                                        <TextBlock Text="{Binding ModeText}" FontSize="11" HorizontalAlignment="Right"
+                                                   Foreground="{Binding CardMuted}" />
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                        <Border Width="22" Height="14" CornerRadius="3" Background="{Binding SwatchBackground}"
+                                                BorderBrush="{Binding CardBorder}" BorderThickness="1" />
+                                        <Border Width="22" Height="14" CornerRadius="3" Background="{Binding SwatchSurface}"
+                                                BorderBrush="{Binding CardBorder}" BorderThickness="1" />
+                                        <Border Width="22" Height="14" CornerRadius="3" Background="{Binding SwatchAccent}"
+                                                BorderBrush="{Binding CardBorder}" BorderThickness="1" />
+                                        <Border Width="22" Height="14" CornerRadius="3" Background="{Binding SwatchUser}"
+                                                BorderBrush="{Binding CardBorder}" BorderThickness="1" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AppliedText}" FontSize="11"
+                                               Foreground="{Binding SwatchAccent}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <Button x:Name="ApplyThemeButton" Grid.Row="2" Content="应用所选主题" HorizontalAlignment="Stretch"
+                        Click="ApplyThemeButton_Click"
+                        Background="{Binding Source={StaticResource Palette}, Path=AccentBrush}"
+                        Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="20,4,12,20">
+            <StackPanel Spacing="14" MaxWidth="720" HorizontalAlignment="Stretch">
+                <muxc:InfoBar x:Name="ThemeInfoBar" IsOpen="False" IsClosable="True" />
+                <Border Background="{Binding Source={StaticResource Palette}, Path=SurfaceBrush}"
+                        BorderBrush="{Binding Source={StaticResource Palette}, Path=BorderBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="18">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="自定义主题编辑" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="180" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="主题名称" VerticalAlignment="Center" FontSize="13"
+                                       Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                            <TextBox x:Name="ThemeNameBox" Grid.Column="1"
+                                     Background="{Binding Source={StaticResource Palette}, Path=SurfaceAltBrush}"
+                                     Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}"
+                                     BorderBrush="{Binding Source={StaticResource Palette}, Path=BorderBrush}" />
+                            <TextBlock Text="明暗模式" Grid.Column="2" VerticalAlignment="Center" FontSize="13"
+                                       Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                            <ComboBox x:Name="ThemeModeCombo" Grid.Column="3" HorizontalAlignment="Stretch"
+                                      Background="{Binding Source={StaticResource Palette}, Path=SurfaceAltBrush}"
+                                      Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                        </Grid>
+                        <TextBlock Text="配色值（#AARRGGBB 或 #RRGGBB）" FontSize="12"
+                                   Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                        <StackPanel x:Name="ColorRows" Spacing="8" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button x:Name="SaveAsNewButton" Content="另存为新主题" Click="SaveAsNewButton_Click"
+                                    Background="{Binding Source={StaticResource Palette}, Path=AccentBrush}"
+                                    Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                            <Button x:Name="UpdateThemeButton" Content="保存当前修改" Click="UpdateThemeButton_Click"
+                                    Background="{Binding Source={StaticResource Palette}, Path=SurfaceAltBrush}"
+                                    Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                            <Button x:Name="DeleteThemeButton" Content="删除自定义主题" Click="DeleteThemeButton_Click"
+                                    Background="{Binding Source={StaticResource Palette}, Path=SurfaceAltBrush}"
+                                    Foreground="{Binding Source={StaticResource Palette}, Path=DangerBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,92 @@
+<Window
+    x:Class="StarlightCode.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    Title="StarlightCode">
+    <Grid x:Name="RootGrid" Background="{Binding Source={StaticResource Palette}, Path=BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{Binding Source={StaticResource Palette}, Path=SurfaceBrush}"
+                BorderBrush="{Binding Source={StaticResource Palette}, Path=BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="20,10">
+            <Grid>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Border Background="{Binding Source={StaticResource Palette}, Path=AccentBrush}"
+                            CornerRadius="6" Width="28" Height="28">
+                        <TextBlock Text="SC" FontSize="13" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                    </Border>
+                    <TextBlock Text="StarlightCode" FontSize="17" FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="{Binding Source={StaticResource Palette}, Path=TextPrimaryBrush}" />
+                    <TextBlock Text="Windows AI Agent 工作台" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock x:Name="HeaderInfoText" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           FontSize="12" Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+            </Grid>
+        </Border>
+
+        <muxc:InfoBar x:Name="GlobalInfoBar" Grid.Row="1" IsOpen="False" IsClosable="True"
+                      Margin="16,10,16,0" CloseButtonClick="GlobalInfoBar_CloseButtonClick" />
+
+        <muxc:NavigationView x:Name="NavView" Grid.Row="2"
+                             PaneDisplayMode="Left"
+                             IsTitleBarAutoPaddingEnabled="False"
+                             IsBackButtonVisible="Collapsed"
+                             IsSettingsVisible="False"
+                             SelectionChanged="NavView_SelectionChanged"
+                             Background="{Binding Source={StaticResource Palette}, Path=BackgroundBrush}">
+            <muxc:NavigationView.MenuItems>
+                <muxc:NavigationViewItem Content="对话与任务" Tag="Chat">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8BD;" FontFamily="Segoe Fluent Icons" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+                <muxc:NavigationViewItem Content="服务配置" Tag="Settings">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" FontFamily="Segoe Fluent Icons" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+                <muxc:NavigationViewItem Content="提示词管理" Tag="Prompts">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8A5;" FontFamily="Segoe Fluent Icons" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+                <muxc:NavigationViewItem Content="主题管理" Tag="Themes">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE790;" FontFamily="Segoe Fluent Icons" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+                <muxc:NavigationViewItem Content="工具与权限" Tag="Tools">
+                    <muxc:NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE72E;" FontFamily="Segoe Fluent Icons" />
+                    </muxc:NavigationViewItem.Icon>
+                </muxc:NavigationViewItem>
+            </muxc:NavigationView.MenuItems>
+            <Frame x:Name="ContentFrame" Padding="20,16,20,12" />
+        </muxc:NavigationView>
+
+        <Border Grid.Row="3"
+                Background="{Binding Source={StaticResource Palette}, Path=SurfaceBrush}"
+                BorderBrush="{Binding Source={StaticResource Palette}, Path=BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="20,7">
+            <Grid>
+                <TextBlock x:Name="StatusText" Text="就绪" FontSize="12"
+                           Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+                <TextBlock x:Name="ConnectionText" HorizontalAlignment="Right" FontSize="12"
+                           Foreground="{Binding Source={StaticResource Palette}, Path=TextSecondaryBrush}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
